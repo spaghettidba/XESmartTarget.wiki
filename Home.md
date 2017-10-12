@@ -91,9 +91,9 @@ The attributes that you can specify depend on the members available on the `Resp
 
 Here follows the list of the available `Response` subclasses available at the moment, each with the description of the members that you can configure.
 
-* [TableAppenderReponse](./TableAppenderResponse.md)
-* [ReplayReponse](./ReplayResponse.md)
-* [EmailResponse](./EmailResponse.md)
+* [TableAppenderReponse](./TableAppenderResponse)
+* [ReplayReponse](./ReplayResponse)
+* [EmailResponse](./EmailResponse)
 
 ## Logging
 
