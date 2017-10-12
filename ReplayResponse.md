@@ -1,5 +1,3 @@
-# ReplayResponse
-
 This Response type can be used to replay execution related events to a target SQL Server instance. The events that you can replay are of the type `sql_batch_completed` and `rpc_completed`: all other events are ignored.
 
 ## Properties
