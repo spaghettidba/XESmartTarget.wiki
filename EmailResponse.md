@@ -25,4 +25,4 @@ This Response type can be used to send an email each time an event is captured.
 
 * `string` **UserName**: User name to authenticate on the SMTP server. When blank, no authentication is performed.
 
-* `string` **AttachmentFileName**: Password to authenticate on the SMTP server.
+* `string` **Password**: Password to authenticate on the SMTP server.
