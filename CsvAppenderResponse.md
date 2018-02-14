@@ -2,7 +2,7 @@ This Response type is used to write Extended Events to a CSV file on disk.
 
 ## Properties
 
-* `string` **OutputFile**: Password on the target server. Only required when SQL Server authentication is used.
+* `string` **OutputFile**: Path to the output file.
 
 * `bool` **Overwrite**: When `true`, XESmartTarget will overwrite any existing file.
 
