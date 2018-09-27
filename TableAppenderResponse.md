@@ -1,6 +1,6 @@
 This Response type is used to write Extended Events to a database table. The events are temporarily stored in memory before being written to the database at regular intervals.
 
-The target table can be created manually upfront or you can let the `TableAppenderResponse` create a target table based on the fields and actions available in the events captured. The columns of the target table and the fields/actions of the events are mapped by name (case-sensitive).
+The target table can be created manually upfront or you can let the `TableAppenderResponse` create a target table based on the fields and actions available in the events captured. The columns of the target table and the fields/actions of the events are mapped by name (case-insensitive).
 
 ## Properties
 
