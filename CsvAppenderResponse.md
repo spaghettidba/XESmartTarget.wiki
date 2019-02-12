@@ -21,6 +21,7 @@ Here is an example file that uses `CsvAppenderResponse`:
             {
                 "__type": "CsvAppenderResponse",
                 "OutputFile": "c:\\temp\\output.csv",
+                "OverWrite": "true",
                 "OutputColumns": [
                     "database_name",
                     "collection_time",
