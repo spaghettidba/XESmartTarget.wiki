@@ -36,7 +36,7 @@ The following diagram summarizes the architecture of XESmartTarget:
 
 The general structure of a `.JSON` configuration file is the following:
 
-```json
+```text
 {
     "Target": {
         "ServerName": "server to monitor, where the session is running",
@@ -67,7 +67,7 @@ The first attribute that you need to specify is the name of the Response class t
 
 Here is an example:
 
-```json
+```text
  "Responses": [
     {
         // class name of the Response subclass
