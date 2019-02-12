@@ -11,3 +11,28 @@ This Response type can be used to replay execution related events to a target SQ
 * `string` **DatabaseName**: Name of the initial catalog to connect to. Statements will be replayed by changing database to the same database where the event was originally captured, so this property only controls the initial database to connect to.
 
 * `bool` **StopOnError**: When `true`, stops the replay when the first error is encountered. When `false`, pipes the error messages to the log and to the console output and proceeds with the replay.
+
+## Example
+
+```text
+{
+    "Target": {
+        "ServerName": "(local)\\SQL2014",
+        "SessionName": "replay_session",
+        "FailOnProcessingError": false,
+        "Filter": "database_name = 'MyDB'",
+        "Responses": [
+            {
+                "__type": "ReplayResponse",
+                "ServerName": "(local)\\SQL2017",
+                "DatabaseName": "MyDB",
+                "StopOnError": "false",
+                "Events": [
+                    "sql_batch_completed",
+                    "rpc_completed"
+                ]
+            }
+        ]
+    }
+}
+```
