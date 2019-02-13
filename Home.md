@@ -5,7 +5,7 @@ XESmartTarget can be installed by running the `.msi` setup kit that you can down
 XESmartTarget runs 
 as a client application for an Extended Events session running on a SQL Server instance, so it does not need to be installed on the SQL Server machine.
 
-The default installation path is `c:\Program Files(x86)\XESmartTarget`
+The default installation path is `c:\Program Files\XESmartTarget`
 
 ## Usage
 
