@@ -77,7 +77,7 @@ Here's an example:
 
 The Target object contain a set of attributes that can control the behaviour of the Target itself: 
 
-* `string` **ServerName**: Server to monitor, where the Extended Events session is running.
+* `string[]` **ServerName**: Server(s) to monitor, where the Extended Events session is running. It can be specified as a string or as an array of strings.
 
 * `string` **SessionName**: Name of the Extended Events session to attach to. You can monitor a single session with an instance of XESmartTarget: in case you need to perform action on multiple sessions, run an additional instance of XESmartTarget, with its own configuration file.
 
