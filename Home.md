@@ -36,13 +36,40 @@ The following diagram summarizes the architecture of XESmartTarget:
 
 The general structure of a `.JSON` configuration file is the following:
 
-```text
+``` javascript
 {
     "Target": {
         "ServerName": "server to monitor, where the session is running",
         "SessionName": "name of the session",
         "Responses": [
             // List of Responses
+        ]
+    }
+}
+```
+
+`ServerName` can also be a list of servers, where the same `SessionName` must be running. All responses will be processed on each server individually. You can use the `{ServerName}` placeholder inside the properties of the responses to indicate that the value should be obtained replacing it with the current server name.
+
+Here's an example:
+
+``` javascript
+{
+    "Target": {
+        // use a list of servers
+        "ServerName": ["(local)\\SQL2017","(local)\\SQLEXPRESS2016"],
+        "SessionName": "login_audit",
+        "FailOnProcessingError": false,
+        "Responses": [
+            {
+                "__type": "TableAppenderResponse",
+                // each server will refer to itself with the {ServerName} placeholder
+                // this means that in this case each server will upload the event to itself
+                "ServerName": "{ServerName}",
+                "DatabaseName": "xedemo",
+                "TableName": "loginaudit",
+                "AutoCreateTargetTable": true,
+                "UploadIntervalSeconds": 10
+            }
         ]
     }
 }
