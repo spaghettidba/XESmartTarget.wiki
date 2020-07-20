@@ -94,7 +94,7 @@ The first attribute that you need to specify is the name of the Response class t
 
 Here is an example:
 
-```text
+``` javascript
  "Responses": [
     {
         // class name of the Response subclass
@@ -124,9 +124,31 @@ Here follows the list of the available `Response` subclasses available at the mo
 * [GroupedTableAppenderReponse](./GroupedTableAppenderResponse)
 * [ReplayResponse](./ReplayResponse)
 * [TableAppenderReponse](./TableAppenderResponse)
+* [TelegrafAppenderReponse](./TelegrafAppenderResponse)
 
 ## Logging
 
 XESmartTarget uses `NLog`. The logging behaviour can be controlled by editing the file `NLOG.config` that you can find in the executable's installation folder.
 
 The output on the console window is also controlled by the `NLOG.config` file, you just need to control the `console` target in the `<targets>` section of the config file.
+
+## Global Variables
+
+Json configuration files can contain global variables, identified by the '$' sign. The values for these variables can be provided in the command line with the --GlobalVariables (or -G) parameter, in the form key1=value key2=value2 ... keyN=valueN. 
+
+Example:
+
+You can use this command line to define two global variables (ServerName and SessionName):
+```
+XESmartTarget.exe --GlobalVariables ServerName=(local)\SQLEXPRESS SessionName=Monitoring
+```
+Then you can use those variables in a json file:
+``` javascript
+{
+    "Target": {
+        "ServerName": "$ServerName",   // --> this becomes (local)\\SQLEXPRESS (illegal chars are escaped before parsing the json document)
+        "SessionName": "$SessionName", // --> this becomes Monitoring
+        ...
+    }
+}
+```
