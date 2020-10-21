@@ -2,6 +2,8 @@
 
 XESmartTarget can be installed by running the `.msi` setup kit that you can download from the [releases page](https://github.com/spaghettidba/XESmartTarget/releases). 
 
+XESmartTarget depends on Microsoft Visual C++ 2013 Redistributable that you can [download from Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=40784).
+
 XESmartTarget runs 
 as a client application for an Extended Events session running on a SQL Server instance, so it does not need to be installed on the SQL Server machine.
 
