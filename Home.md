@@ -5,7 +5,7 @@ XESmartTarget can be installed by running the `.msi` setup kit that you can down
 XESmartTarget depends on Microsoft Visual C++ 2013 Redistributable that you can [download from Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=40784).
 
 XESmartTarget runs 
-as a client application for an Extended Events session running on a SQL Server instance, so it does not need to be installed on the SQL Server machine.
+as a client application for an Extended Events session running on a SQL Server instance, so it does not need to be installed on the SQL Server machine. The SQL Server instance needs to be 2012 or newer, because Extended Events streaming was introduced in 2012.
 
 The default installation path is `c:\Program Files\XESmartTarget`
 
