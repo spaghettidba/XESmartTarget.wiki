@@ -154,3 +154,4 @@ Then you can use those variables in a json file:
     }
 }
 ```
+Variable names are case sensitive: "Servername" will not work where "ServerName" is expected.
