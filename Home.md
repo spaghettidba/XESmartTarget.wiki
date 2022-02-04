@@ -123,6 +123,7 @@ Here follows the list of the available `Response` subclasses available at the mo
 * [CsvAppenderReponse](./CsvAppenderResponse)
 * [EmailResponse](./EmailResponse)
 * [ExecuteTSQLResponse](./ExecuteTSQLResponse)
+* [GelfTcpResponse](./GelfTcpResponse)
 * [GroupedTableAppenderReponse](./GroupedTableAppenderResponse)
 * [ReplayResponse](./ReplayResponse)
 * [TableAppenderReponse](./TableAppenderResponse)
