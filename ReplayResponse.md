@@ -14,7 +14,7 @@ This Response type can be used to replay execution related events to a target SQ
 
 ## Example
 
-```text
+```javascript
 {
     "Target": {
         "ServerName": "(local)\\SQL2014",
