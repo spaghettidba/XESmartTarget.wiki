@@ -7,6 +7,8 @@ The target table can be created manually upfront or you can let the `GroupedTabl
 
 * `List<string>` **OutputColumns**: Specifies the list of columns to output from the events.<BR>**Aggregation columns** are supported: specify a column with the syntax `Expression AS ColumnName`. Expression must be an aggregate expression (example: `MAX(collection_time) AS last_occurrence`).
 
+Make sure that the alias name used in column expressions doesn't match the name of any existing field or action from the event, otherwise you'll get an error. For instance, MAX(collection_time) AS collection_time will not work.
+
 ## Aggregates
 `GroupedTableAppenderResponse` supports the following aggregates:
 * `MIN(column)`
