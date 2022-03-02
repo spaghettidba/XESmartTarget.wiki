@@ -3,7 +3,7 @@ This Response type is used to group Extended Events, calculate aggregations and 
 The target table can be created manually upfront or you can let the `GroupedTableAppenderResponse` create a target table based on the attribute `OutputColumns`. The columns of the target table and the fields/actions of the events are mapped by name (case-insensitive).
 
 ## Properties
-`GroupedTableAppenderResponse` is derived from `TableAppenderResponse`, which means that it inherits all its properties from that class. See the [wiki page of TableAppenderResponse](https://github.com/spaghettidba/XESmartTarget/wiki/TableAppenderResponse) for a detailed description of the availableb properties.
+`GroupedTableAppenderResponse` is derived from `TableAppenderResponse`, which means that it inherits all its properties from that class. See the [wiki page of TableAppenderResponse](https://github.com/spaghettidba/XESmartTarget/wiki/TableAppenderResponse) for a detailed description of the available properties.
 
 * `List<string>` **OutputColumns**: Specifies the list of columns to output from the events.<BR>**Aggregation columns** are supported: specify a column with the syntax `Expression AS ColumnName`. Expression must be an aggregate expression (example: `MAX(collection_time) AS last_occurrence`).
 
