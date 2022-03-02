@@ -18,7 +18,7 @@ The target table can be created manually upfront or you can let the `TableAppend
 
 * `int` **UploadIntervalSeconds**: Specifies the number of seconds XESmartTarget will keep the events in memory befory dumping them to the target table. The default is 10 seconds.
 
-* `List<string>` **OutputColumns**: Specifies the list of columns to output from the events. XESmartTarget will capture in memory and write to the target table only the columns (fields or targets) that are present in this list. Fields and actions are matched in a case-sensitive manner.<BR>**Expression columns** are supported too: specify a column with `Expression AS ColumnName` to add an expression column (Example: `Total AS Reads + Writes`)
+* `List<string>` **OutputColumns**: Specifies the list of columns to output from the events. XESmartTarget will capture in memory and write to the target table only the columns (fields or targets) that are present in this list. Fields and actions are matched in a case-sensitive manner.<BR>**Expression columns** are supported too: specify a column with `Expression AS ColumnName` to add an expression column (Example: `Total AS Reads + Writes`). Make sure that the alias name used in column expressions doesn't match the name of any existing field or action from the event, otherwise you'll get an error.
 
 ## Example
 
