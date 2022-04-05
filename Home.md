@@ -89,6 +89,7 @@ The Target object contain a set of attributes that can control the behaviour of 
 
 * `string` **DatabaseName**: Name of the initial database to connect to.
 
+* `bool` **FailOnProcessingError**: Indicates whether XESmartTarget will continue processing events when an error occurs, or fail and quit.
 
 The list of responses can include zero or more `Response` objects, each to be configured by specifying values for their public members. 
 
