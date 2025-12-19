@@ -50,7 +50,22 @@ The general structure of a `.JSON` configuration file is the following:
 }
 ```
 
-`ServerName` can also be a list of servers, where the same `SessionName` must be running. All responses will be processed on each server individually. You can use the `{ServerName}` placeholder inside the properties of the responses to indicate that the value should be obtained replacing it with the current server name.
+The Target object contain a set of attributes that can control the behaviour of the Target itself: 
+
+* `string[]` **ServerName**: Server(s) to monitor, where the Extended Events session is running. It can be specified as a string or as an array of strings.
+
+* `string` **SessionName**: Name of the Extended Events session to attach to. You can monitor a single session with an instance of XESmartTarget: in case you need to perform action on multiple sessions, run an additional instance of XESmartTarget, with its own configuration file.
+
+* `string` **UserName**: User Name for SQL Server authentication. When blank, Windows Authentication will be used.
+
+* `string` **Password**: Password for SQL Server authentication. Only needed when connecting with SQL Server authentication.
+
+* `string` **DatabaseName**: Name of the initial database to connect to.
+
+* `bool` **FailOnProcessingError**: Indicates whether XESmartTarget will continue processing events when an error occurs, or fail and quit.
+
+
+`ServerName` can also be a list of servers, where the same `SessionName` must be running. All responses will be processed on each server individually. You can use the `{ServerName}` placeholder inside the properties of the responses to indicate that the value should be obtained replacing it with the current server name. All servers will share the same authentication method/credentials.
 
 Here's an example:
 
@@ -77,19 +92,50 @@ Here's an example:
 }
 ```
 
-The Target object contain a set of attributes that can control the behaviour of the Target itself: 
+If you need to specify different authentication methods, usernames, passwords or any other connection specific attribute for each server, you can use the `ConnectionInfo` property, which is a list of `ConnectionInfo` objects, where you can specify attributes for the individual server. You can't combine `ConnectionInfo` objects and the outer individual properties like `UserName` or `ServerName`.
 
-* `string[]` **ServerName**: Server(s) to monitor, where the Extended Events session is running. It can be specified as a string or as an array of strings.
+Here's an example:
 
-* `string` **SessionName**: Name of the Extended Events session to attach to. You can monitor a single session with an instance of XESmartTarget: in case you need to perform action on multiple sessions, run an additional instance of XESmartTarget, with its own configuration file.
+``` javascript
+{
+    "Target": {
+        // use a list of connections 
+        "ConnectionInfo": [
+            {
+                "ServerName": "(local)\\SQL2017",
+                "UseIntegratedSecurity": true,
+                "Encrypt": true,
+                "TrustServerCertificate": true
+            },
+            {
+                "ServerName": "(local)\\SQL2019",
+                "UserName": "aaronsqldba",
+                "Password": "Str0ngP4$$w0rd!123"
+            },
+            {
+                "ServerName": "whatever.database.windows.net",
+                "DatabaseName": "MySuperImportantDatabase",
+                "Authentication": "ActiveDirectoryManagedIdentity"
+            }
+        ],
+        "SessionName": "login_audit",
+        "FailOnProcessingError": false,
+        "Responses": [
+            {
+                "__type": "TableAppenderResponse",
+                // each server will refer to itself with the {ServerName} placeholder
+                // this means that in this case each server will upload the event to itself
+                "ServerName": "{ServerName}",
+                "DatabaseName": "xedemo",
+                "TableName": "loginaudit",
+                "AutoCreateTargetTable": true,
+                "UploadIntervalSeconds": 10
+            }
+        ]
+    }
+}
+```
 
-* `string` **UserName**: User Name for SQL Server authentication. When blank, Windows Authentication will be used.
-
-* `string` **Password**: Password for SQL Server authentication. Only needed when connecting with SQL Server authentication.
-
-* `string` **DatabaseName**: Name of the initial database to connect to.
-
-* `bool` **FailOnProcessingError**: Indicates whether XESmartTarget will continue processing events when an error occurs, or fail and quit.
 
 The list of responses can include zero or more `Response` objects, each to be configured by specifying values for their public members. 
 
